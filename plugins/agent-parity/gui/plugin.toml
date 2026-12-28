@@ -1,0 +1,19 @@
+id = "agent-parity"
+name = "代理工具箱"
+version = "0.8.4"
+contract = "1.22"
+entry = "init.ts"
+description = "Git 面板、唯讀審查、計畫模式與審閱、成果、專案記憶與完成提示、自動驗證、危險動作防護、對話中的圖與互動圖、網頁瀏覽"
+# process：以參數陣列執行本機 git 與 gh。server-rpc：呼叫本外掛伺服器端讀寫專案記憶、讀取回合資料、送出計畫、自動驗證與防護設定。
+# embeds：在 OpenCode 內建瀏覽器開網頁，並在對話裡執行隔離的互動網頁。
+capabilities = ["process", "server-rpc", "embeds"]
+
+[[stores]]
+name = "notify"
+[[stores]]
+name = "planPrevious"
+[[stores]]
+name = "planComments"
+# away：看過各對話的時間，用來判斷「你不在的時候」。
+[[stores]]
+name = "away"

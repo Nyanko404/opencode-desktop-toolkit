@@ -1,0 +1,21 @@
+OpenCode Desktop Toolkit
+
+內容
+- 主模型（main-model）：在「角色」設定頁選新對話的預設模型。
+- 數據監控、工作台、實用工具、專案對話清單等外掛（config-plugins）。
+- agent-parity、project-tools（local-plugins）。
+- 實際包含哪些外掛，請看「內容清單.json」。
+
+需要什麼
+- Windows，以及 OpenCode 桌面版 2.6.7 以上。
+- Python 3.10 以上（選用；沒有的話數據監控無法運作）。
+
+安裝步驟
+1. 先把整個 zip 解壓縮。
+2. 雙擊「安裝.cmd」。
+3. 完全關閉再開啟 OpenCode，出現權限詢問時按同意。
+
+注意
+- 本套件不含任何金鑰、登入資料與對話紀錄。
+- 額度查詢需要在新電腦上自己登入 Claude Code／Codex。
+- 覆蓋前的舊外掛與設定會備份在 %USERPROFILE%\.config\opencode\plugin-backups。

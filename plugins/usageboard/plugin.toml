@@ -1,0 +1,29 @@
+id = "usageboard"
+name = "Token 用量與額度"
+version = "1.12.0"
+contract = "1.22"
+entry = "init.ts"
+description = "使用本機 Python 統計 OpenCode 用量並透過 Claude Code、Codex CLI 查詢剩餘額度與 GitHub 額度"
+capabilities = ["process"]
+# monitor：監控面板的卡片顯示、順序與動畫開關。
+[[stores]]
+name = "monitor"
+
+# monitorClosed：使用者關掉監控分頁的對話，不再自動加回。
+[[stores]]
+name = "monitorClosed"
+
+# footerFolded：左下角用量是否收成一列。
+[[stores]]
+name = "footerFolded"
+
+# homeMonitor、homeMonitorWide：沒有對話時右側監控是否開啟、是否加寬。
+[[stores]]
+name = "homeMonitor"
+
+[[stores]]
+name = "homeMonitorWide"
+
+# signedIn：上次查到哪些服務有登入，只存是或否。
+[[stores]]
+name = "signedIn"

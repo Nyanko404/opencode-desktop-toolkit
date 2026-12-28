@@ -1,0 +1,12 @@
+id = "workbench"
+name = "工作台 · Workbench"
+version = "1.7.2"
+contract = "1.22"
+entry = "init.ts"
+description = "單則訊息選擇 MCP、核准模式、除錯、程式碼審查、分支對話、陶土與石墨主題"
+# server-write：/branch 需要建立分支（POST）與改名（PATCH）。
+capabilities = ["server-write"]
+
+# branches：記下分支是從第幾則回覆分出。
+[[stores]]
+name = "branches"

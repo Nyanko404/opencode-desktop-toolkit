@@ -1,0 +1,11 @@
+{
+  "name": "opencode-agent-parity",
+  "version": "0.8.4",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./server/index.js",
+    "./gui-experimental": "./gui/plugin.toml"
+  }
+}

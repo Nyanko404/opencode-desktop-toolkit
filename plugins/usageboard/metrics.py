@@ -1,12 +1,16 @@
 """僅讀取 OpenCode 用量欄位及各服務的額度，不儲存對話和憑證。"""
 import datetime as dt, json, pathlib, sqlite3, os, sys, time, urllib.request
-from collections import Counter
+from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 home=pathlib.Path.home()
 def stats(db,today=None):
     today=today or dt.date.today()
     days,providers,by_account=Counter(),Counter(),Counter()
     models=Counter()
+    cache_days=defaultdict(lambda: defaultdict(lambda: [0,0,0,0]))
+    cache_all=defaultdict(lambda: [0,0,0,0])
+    out_days=defaultdict(lambda: [0,0])
+    cache_start=(today-dt.timedelta(days=89)).isoformat()
     labels=dict(db.execute("select id,label from credential where integration_id='github-copilot'"))
     # 僅取認證類型和內部對應，絕不取得或輸出 API 金鑰內容。
     creds={}
@@ -49,12 +53,31 @@ def stats(db,today=None):
         # 歷史缺失 credentialID 時只在該供應商全為 key 時推定，另計推定值。
         guess=not cred and kinds.get(provider)=={'key'}
         api=keys.get(pid) if kind=='key' or guess else None
+        t=json.loads(raw) if raw else {}
+        t=t if isinstance(t,dict) else {}
+        cache=t.get('cache') or {}
+        if day>=cache_start:
+            # 使用 OpenCode 分開回報的輸入和快取。空值不當成 0%。
+            model_key=(provider or '未分類',model or '未回報')
+            regular=t.get('input')
+            read=cache.get('read')
+            write=cache.get('write',0)
+            if all(type(value) in (int,float) and value>=0 for value in (regular,read,write)):
+                sample=(regular,read,write,0)
+            else:
+                sample=(0,0,0,1)
+            for bucket in (cache_days[model_key][day],cache_all[day]):
+                for i,value in enumerate(sample):
+                    bucket[i]+=value
+            # 監控面板用的每日輸出與推理；沒有回報的步驟不補 0。
+            output,reasoning=t.get('output'),t.get('reasoning',0)
+            if all(type(value) in (int,float) and value>=0 for value in (output,reasoning)):
+                out_days[day][0]+=output
+                out_days[day][1]+=reasoning
         if not raw:
             if kind=='key' or guess:api['missing']+=1
             missing+=1
             continue
-        t=json.loads(raw) or {}
-        cache=t.get('cache') or {}
         n=sum(t.get(k,0) or 0 for k in ('input','output','reasoning'))+sum(cache.get(k,0) or 0 for k in ('read','write'))
         if n<=0:
             missing+=1
@@ -94,8 +117,13 @@ def stats(db,today=None):
         weekly[-1]+=n
         daily.append(n if k<=str(today) else -1)
         cumulative.append(acc if k<=str(today) else -1)
+    cache_models=[
+        dict(id=json.dumps(key,ensure_ascii=False),label=' / '.join(key),
+             days=[[day,*counts] for day,counts in sorted(daily_counts.items())])
+        for key,daily_counts in sorted(cache_days.items())
+    ]
     active=db.execute("select label from credential where integration_id='github-copilot' and active=1 limit 1").fetchone()
-    return dict(asOf=str(today),year=sum(n for k,n in days.items() if k[:4]==str(today)[:4]),api=sorted(keys.items(),key=lambda pair:(-pair[1]['total'],pair[0])),apiTotal=sum(x['total'] for x in keys.values()),other=other,unknown=unknown,missing=missing,inferred=inferred,models=models.most_common(),active=active[0] if active else '',byAccount=dict(by_account),total=total,peak=max(days.values(),default=0),duration=int(longest/1000),durationMs=int(longest),completedTurns=completed_turns,
+    return dict(cacheModels=cache_models,cacheAll=[[day,*counts] for day,counts in sorted(cache_all.items())],outDays=[[day,*counts] for day,counts in sorted(out_days.items())],asOf=str(today),year=sum(n for k,n in days.items() if k[:4]==str(today)[:4]),api=sorted(keys.items(),key=lambda pair:(-pair[1]['total'],pair[0])),apiTotal=sum(x['total'] for x in keys.values()),other=other,unknown=unknown,missing=missing,inferred=inferred,models=models.most_common(),active=active[0] if active else '',byAccount=dict(by_account),total=total,peak=max(days.values(),default=0),duration=int(longest/1000),durationMs=int(longest),completedTurns=completed_turns,
       best=best,run=run if prev and (today-prev).days in (0,1) else 0,
       today=days[str(today)],month=sum(n for k,n in days.items() if k[:7]==str(today)[:7]),
       providers=providers.most_common(),dates=series,series=[daily,weekly,cumulative])
@@ -168,18 +196,44 @@ def query_cli(args,requests,claude=False):
             try:p.wait(timeout=1)
             except subprocess.TimeoutExpired:p.kill()
 
-def active_claude():
+def claude_exe():
     exe=home/'.local/bin/claude.exe'
     if not exe.exists():exe=shutil.which('claude.exe')
     if not exe:raise FileNotFoundError
+    return exe
+
+def codex_exe():
+    package=home/'AppData/Roaming/npm/node_modules/@openai/codex/node_modules/@openai'
+    exe=shutil.which('codex.exe') or next(package.glob('codex-win32-*/vendor/*/bin/codex.exe'),None)
+    if not exe:raise FileNotFoundError
+    return exe
+
+def signed_in(name,vals):
+    # 查得到額度就是有登入；查不到才問 CLI，分辨「沒登入」和「暫時失敗」。問不出來時當成有登入。
+    if any(v!='—' for v,_ in vals):return True
+    try:
+        args=[str(claude_exe()),'auth','status','--json'] if name=='Claude' else [str(codex_exe()),'login','status']
+    except FileNotFoundError:return False
+    try:
+        r=subprocess.run(args,stdin=subprocess.DEVNULL,capture_output=True,timeout=6,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+        text=(r.stdout+r.stderr).decode('utf-8','replace')
+        if name=='Claude':return json.loads(r.stdout).get('loggedIn') is not False
+        # 用 API 金鑰登入的 Codex 沒有方案額度。
+        return not ('not logged in' in text.lower() or 'api key' in text.lower())
+    except Exception:return True
+
+def active_claude():
+    exe=claude_exe()
     args=[str(exe),'--safe-mode','--strict-mcp-config','--no-session-persistence','--print','--verbose','--input-format','stream-json','--output-format','stream-json']
     result=query_cli(args,[dict(type='control_request',request_id='usage',request=dict(subtype='get_usage',skip_behaviors=True))],True)
     limits=result['rate_limits']
-    return time.time(),[limits.get(k) or {} for k in ('five_hour','seven_day')]
+    five,week=limits.get('five_hour'),limits.get('seven_day')
+    # 重置後還沒送出訊息時，5 小時視窗會是空的；每週額度正常才當成尚未開始。
+    if five is None and 'five_hour' in limits and week:five=dict(utilization=0,resets_at=None)
+    return time.time(),[five or {},week or {}]
 
 def active_gpt():
-    package=home/'AppData/Roaming/npm/node_modules/@openai/codex/node_modules/@openai'
-    exe=shutil.which('codex.exe') or next(package.glob('codex-win32-*/vendor/*/bin/codex.exe'))
+    exe=codex_exe()
     result=query_cli([str(exe),'app-server'],[
         dict(id=1,method='initialize',params=dict(clientInfo=dict(name='opencode_usage',version='1.4.0'))),
         dict(method='initialized'),dict(id=2,method='account/rateLimits/read',params={})])
@@ -197,6 +251,8 @@ def active_quota(reader):
                 used=window.get('used_percent',window.get('utilization_precise'))
                 if used is None:used=window.get('utilization')
                 if window.get('utilization')==100:used=100
+                if float(used)==0 and window.get('resets_at','')is None:
+                    vals.append((pct(100),0));continue
                 if not 0<=float(used)<=100 or not now<epoch(window['resets_at']):raise ValueError
                 vals.append((pct(100-float(used)),epoch(window['resets_at'])))
             except (TypeError,KeyError,ValueError,AttributeError,OverflowError):vals.append(('—',0))
@@ -210,10 +266,12 @@ if __name__=='__main__':
     elif '--quota' in sys.argv:
         with ThreadPoolExecutor(2) as pool:
             pairs=list(pool.map(active_quota,[active_claude,active_gpt]))
+            login=list(pool.map(signed_in,('Claude','GPT'),[vals for vals,_ in pairs]))
         print(json.dumps(dict(value=[' / '.join(v for v,_ in vals) for vals,_ in pairs],
             ttl=[[max(0,int(t-time.time())) for _,t in vals] for vals,_ in pairs],
-            checked='  ·  '.join(k+' '+t for k,(_,t) in zip(('Claude','GPT'),pairs)))))
+            login=login,checked='  ·  '.join(k+' '+t for k,(_,t),on in zip(('Claude','GPT'),pairs,login) if on) or '—')))
         sys.exit(0)
     else:
         with sqlite3.connect(uri,uri=True) as db:out=stats(db)
     print(json.dumps(dict(value=out,checked=dt.datetime.now().strftime('%H:%M:%S'))))
+

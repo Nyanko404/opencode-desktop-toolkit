@@ -1,0 +1,87 @@
+{
+ "status": 200,
+ "body": {
+  "data": {
+   "sessionID": "ses_d579f8c10ffeQKicN44U4LoT2u",
+   "throughSeq": 0,
+   "compacted": false,
+   "compactionCount": 0,
+   "estimatedTotal": 286,
+   "window": {
+    "measured": 0,
+    "limit": 0,
+    "lastOutput": 0,
+    "lastReasoning": 0,
+    "model": {
+     "id": "fixture",
+     "providerID": "lab-fixture"
+    }
+   },
+   "cache": {
+    "last": {
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0
+    },
+    "session": {
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0
+    },
+    "misses": 0
+   },
+   "media": {
+    "count": 0,
+    "bytes": 0
+   },
+   "prompt": {
+    "source": "estimated",
+    "system": [
+     {
+      "label": "Base harness prompt",
+      "source": "core/system",
+      "chars": 1068,
+      "tokens": 267
+     },
+     {
+      "label": "Model identity",
+      "source": "plugin/identity",
+      "chars": 75,
+      "tokens": 19
+     }
+    ],
+    "tools": []
+   },
+   "buckets": [
+    {
+     "id": "baseline",
+     "tokens": 286,
+     "count": 2,
+     "items": [
+      {
+       "id": "sys:0:core/system",
+       "label": "Base harness prompt",
+       "tokens": 267,
+       "chars": 1068,
+       "ref": {
+        "kind": "system",
+        "source": "core/system"
+       }
+      },
+      {
+       "id": "sys:1:plugin/identity",
+       "label": "Model identity",
+       "tokens": 19,
+       "chars": 75,
+       "ref": {
+        "kind": "system",
+        "source": "plugin/identity"
+       }
+      }
+     ]
+    }
+   ],
+   "steps": []
+  }
+ }
+}

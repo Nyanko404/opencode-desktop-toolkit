@@ -1,0 +1,25 @@
+id = "handy-tools"
+name = "實用工具"
+version = "0.4.4"
+contract = "1.22"
+entry = "init.ts"
+app = "app.ts"
+os = ["windows"]
+description = "稍後送出、常用提示與片段、專案便條、訊息書籤、文字小工具、專注計時、訊息刻度"
+# process：僅在有「MMD 關閉後」待辦時執行 tasklist 讀取程序名稱。server-write：到點時把使用者排定的訊息送到指定對話。workspace-write：把常用提示／片段匯出成 JSON 到下載資料夾。
+capabilities = ["process", "server-write", "workspace-write"]
+
+[[stores]]
+name = "later"
+[[stores]]
+name = "snippets"
+[[stores]]
+name = "notes"
+[[stores]]
+name = "marks"
+[[stores]]
+name = "timer"
+[[stores]]
+name = "prefs"
+[[stores]]
+name = "rail"

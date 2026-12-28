@@ -1,0 +1,9 @@
+id = "project-tools"
+name = "專案工具"
+version = "0.2.3"
+contract = "1.22"
+entry = "init.ts"
+description = "專案快照、腳本啟動、連接埠、掃描、相依套件與健檢，全部手動觸發"
+# server-rpc：呼叫本外掛伺服器端（讀寫快照、掃描、列出腳本與連接埠、查套件、檢查本機網頁）。
+# terminal：使用者按下「執行」時，在原生終端機啟動該腳本並顯示輸出與停止。
+capabilities = ["server-rpc", "terminal"]

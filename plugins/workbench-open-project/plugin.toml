@@ -1,0 +1,7 @@
+id = "workbench-open-project"
+name = "開啟專案"
+version = "1.0.0"
+contract = "1.22"
+entry = "init.ts"
+description = "從 OpenCode 用本機編輯器或檔案總管開啟目前專案"
+capabilities = ["workspace-write"]
