@@ -94,6 +94,16 @@ OpenCode 桌面版（Windows）的外掛合集：用量監控、Git 面板、計
 | --- | --- |
 | ![開啟專案](docs/images/open-project.png) | ![專案對話](docs/images/project-sessions.png) |
 
+## 選用：去掉打注音時的黃底
+
+在 OpenCode 內建瀏覽器打注音，組字時會出現黃底。附的瀏覽器擴充可以去掉，需要自己加入一次：
+
+1. 點網頁列右邊的「⋯」→「Browser settings」。
+2. 在 Extensions 按「＋ Add」，再點左下角的「Load from folder」。
+3. 選壓縮檔裡的 `ime-plain-extension`（原始碼在 [extras/ime-plain](extras/ime-plain)），按「Add」後重新整理網頁。
+
+擴充會在每個網頁執行，只改組字時的底色，不讀取也不傳送內容。
+
 ## 隱私與連線
 
 專案不含遙測，也不會把資料傳給作者。以下行為請先知道：

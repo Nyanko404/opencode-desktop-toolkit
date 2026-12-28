@@ -15,6 +15,11 @@ OpenCode Desktop Toolkit
 2. 雙擊「安裝.cmd」。
 3. 完全關閉再開啟 OpenCode，檢視各外掛的權限後啟用。
 
+去掉打注音時的黃底（選用）
+1. 在 OpenCode 內建瀏覽器點網頁列右邊的「⋯」→「Browser settings」。
+2. 在 Extensions 按「＋ Add」，再點左下角的「Load from folder」。
+3. 選這裡的 ime-plain-extension 資料夾，按「Add」，再重新整理網頁。
+
 注意
 - 本套件不含任何金鑰、登入資料與對話紀錄。
 - 額度查詢需要在新電腦上自己登入 Claude Code／Codex。

@@ -9,6 +9,7 @@ import {registerAway} from "./away"
 import {registerSafety} from "./safety"
 import {registerVisual} from "./visual"
 import {registerFormula} from "./formula"
+import {registerAsk} from "./ask"
 import {registerBrowse} from "./browse"
 import type {Browse} from "./browse"
 import {frame,follow,look} from "./skin"
@@ -472,9 +473,13 @@ export default plugin.defineWindow(raw=>{
  ctx.AddCommand({id:"open-memory",title:"開啟專案記憶",group:"代理工具箱",slash:{name:"memory"},run:()=>open("memory")})
  ctx.AddCommand({id:"remember",title:"加入專案記憶",group:"代理工具箱",slash:{name:"remember",arguments:true},run:(input?:string)=>{task.spawn(()=>remember(input))}})
  ctx.AddCommand({id:"plan",title:"切換計畫模式／依計畫執行",group:"代理工具箱",slash:{name:"plan-mode"},run:togglePlan})
+ let ask:ReturnType<typeof registerAsk>|undefined
+ part("程式碼留言",()=>{ask=registerAsk(ctx,{heading,note,line})})
+
  ctx.AddSettingsPage({id:"settings",title:"代理工具箱",description:"防護、通知、專案記憶、審查、任務清單與 Git",icon:"sliders",render:v=>{changed.Version();return frame({w:"full",gap:14,pad:12},[
   ...safety.section(v),
   ui.divider(),
+  ...(ask?[...ask.section(v),ui.divider()]:[]),
   heading("完成通知"),
   ui.segmented({items:MODES,value:notifyMode.Get(),label:"完成通知",onChange:v.Handler(event=>{notifyMode.Set((event.value||"background") as NotifyMode);redraw()})}),
   note("這個選項只管代理工具箱自己的提示，不會開啟或關閉 OpenCode 的內建通知：\n從不：不另外提示（內建通知仍照你的 OpenCode 設定發送）。\n只在背景（預設）：交給 OpenCode 內建通知，不重複發送。\n一律：另外在視窗位於前景時顯示應用程式內提示。\n內建的系統通知要開或關，請到 OpenCode 設定的「通知」。子代理完成不會提示。"),

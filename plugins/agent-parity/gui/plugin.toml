@@ -1,6 +1,6 @@
 id = "agent-parity"
 name = "代理工具箱"
-version = "0.8.5"
+version = "0.9.3"
 contract = "1.22"
 entry = "init.ts"
 description = "Git 面板、唯讀審查、計畫模式與審閱、成果、專案記憶與完成提示、自動驗證、危險動作防護、對話中的圖與互動圖、網頁瀏覽"
@@ -14,6 +14,9 @@ name = "notify"
 name = "planPrevious"
 [[stores]]
 name = "planComments"
+# askDirect：在程式碼旁留言後，是否直接叫 AI 修改。
+[[stores]]
+name = "askDirect"
 # away：看過各對話的時間，用來判斷「你不在的時候」。
 [[stores]]
 name = "away"

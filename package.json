@@ -5,7 +5,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "test": "node --test tests/skin.test.mjs tests/ui/gui.test.mjs tests/ui/main-model.test.mjs tests/agent-parity/browse.test.mjs tests/agent-parity/capability.test.mjs tests/agent-parity/gui.test.mjs tests/agent-parity/safety.test.mjs tests/agent-parity/turn.test.mjs tests/agent-parity/unit.test.mjs tests/agent-parity/visual.test.mjs tests/handy-tools/app.test.mjs tests/handy-tools/core.test.mjs tests/handy-tools/rail.test.mjs tests/handy-tools/ui.test.mjs tests/project-tools/gui.test.mjs tests/project-tools/snapshot.test.mjs tests/project-tools/tools.test.mjs",
+    "test": "node --test tests/skin.test.mjs tests/agent-parity/ask.test.mjs tests/ui/gui.test.mjs tests/ui/main-model.test.mjs tests/agent-parity/browse.test.mjs tests/agent-parity/capability.test.mjs tests/agent-parity/gui.test.mjs tests/agent-parity/safety.test.mjs tests/agent-parity/turn.test.mjs tests/agent-parity/unit.test.mjs tests/agent-parity/visual.test.mjs tests/handy-tools/app.test.mjs tests/handy-tools/core.test.mjs tests/handy-tools/rail.test.mjs tests/handy-tools/ui.test.mjs tests/project-tools/gui.test.mjs tests/project-tools/snapshot.test.mjs tests/project-tools/tools.test.mjs",
     "pack": "python -I -X utf8 tools/pack.py --out dist",
     "preview": "node --no-warnings tools/preview/build.mjs"
   }

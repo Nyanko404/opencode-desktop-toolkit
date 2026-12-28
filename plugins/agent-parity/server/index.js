@@ -3,6 +3,7 @@ import {execFile} from "node:child_process"
 import {planMethods,SEND_LIMIT} from "./plan.js"
 import {registerSafety,safetyMethods,safetyRpc} from "./safety.js"
 import {VISUAL_PROMPT} from "./visual.js"
+import {askMethods} from "./ask.js"
 import {previewService,previewRpc,previewMethods} from "./preview.js"
 import {verifyService,verifyRpc} from "./verify.js"
 
@@ -136,6 +137,7 @@ export const rpc={id:"agent-parity",events:{},methods:{
  memoryDelete:{input:object({id:str}),output},
  turnLatest:{input:object({sessionID:str}),output},
  planSend:{input:object({sessionID:str,messageID:str,mode:str,text:{type:"string",maxLength:SEND_LIMIT},agent:str},["sessionID","messageID","mode","text"]),output},
+ askEdit:{input:object({sessionID:str,items:{type:"array",minItems:1,maxItems:20,items:object({file:str,startLine:{type:"integer",minimum:1},stopLine:{type:"integer",minimum:1},comment:str,side:{type:"string",enum:["old","new"]}},["file","startLine","stopLine","comment"])}}),output},
  ...safetyRpc,
  ...verifyRpc,
  ...previewRpc,
@@ -177,6 +179,7 @@ export default {
    ...verify.methods,
    ...previewMethods(preview),
    ...planMethods(ctx,mask),
+   ...askMethods(ctx),
    async memoryList(){const entries=await load();return {ok:true,entries,skipped:memoryBlock(entries).skipped}},
    async memoryAdd(input){
     const text=input.text.trim()

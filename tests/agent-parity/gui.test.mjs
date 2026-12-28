@@ -88,7 +88,7 @@ async function harness({stores=new Map(),shared=new Map(),theme}={}){
    const a=path.replace(/\\/g,"/"),d=dir.replace(/\\/g,"/")
    if(!/^([a-z]:|\/)/i.test(a))return a
    return a.toLowerCase().startsWith(d.toLowerCase()+"/")?a.slice(d.length+1):null}},
-  Images:{},
+  Images:{},Comments:{List:()=>[],Remove(){},Changed:signal()},Browser:{Selected:()=>null,Tabs:()=>[],Changed:signal()},
   System:{OpenExternal:u=>h.external.push(u)},Store:{Value:store},App:{VisibilityChanged:h.visibility}
  }
  if(theme)services.Theme=theme
@@ -98,7 +98,7 @@ async function harness({stores=new Map(),shared=new Map(),theme}={}){
  h.delayed=[]
  const globals={task:{spawn:f=>{h.pending.push(Promise.resolve(f()))},defer:f=>h.deferred.push(f),delay:(_,f)=>h.delayed.push(f)},console}
  const local={"./skin":loadSkin(ui)}
- for(const name of ["core","turn","verify","safety","plan","result","away","figure","png","visual","formula","browse"])local["./"+name]=evaluate(load(name+".ts"),other=>other==="@opencode/ui"?ui:local[other],globals)
+ for(const name of ["core","turn","verify","safety","plan","result","away","figure","png","visual","formula","ask","browse"])local["./"+name]=evaluate(load(name+".ts"),other=>other==="@opencode/ui"?ui:local[other],globals)
  evaluate(load("init.ts"),name=>name==="@opencode/plugin"?{defineWindow:f=>{f(ctx);return {}}}:name==="@opencode/ui"?ui:local[name],globals)
  h.settle=async()=>{for(;;){while(h.deferred.length)h.deferred.shift()();if(!h.pending.length)return;await Promise.all(h.pending.splice(0))}}
  h.view={dark:true,Handler:f=>f}

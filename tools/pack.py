@@ -64,6 +64,8 @@ def main():
     for m in missing: sources.remove(m)
     for g, n, s in sources:
         copy_tree(s, pkg / g / n, excluded)
+    # 選用的瀏覽器擴充，使用者自己從 OpenCode 的 Browser settings 加入。
+    copy_tree(HERE.parent / "extras" / "ime-plain", pkg / "ime-plain-extension", excluded)
     # 說明檔的相對連結離開專案就會失效，改成連到 GitHub。
     for p in pkg.glob("*/*/README.md"):
         text = p.read_text(encoding="utf-8").replace("](../../docs/", f"]({REPO}/raw/main/docs/").replace("](../../", f"]({REPO}/blob/main/")
