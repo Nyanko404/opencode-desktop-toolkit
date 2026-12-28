@@ -63,6 +63,10 @@ npm run pack
 
 原本的石墨主題與代理模式範本保留在 [extras](extras/README.md)。
 
+## 作者
+
+[Nyanko404](https://github.com/Nyanko404)。`project-sessions` 由 [Fran Carlos](https://github.com/evious/opencode-sesion-picker) 製作。
+
 ## 授權
 
 [MIT](LICENSE)。第三方內容見 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
