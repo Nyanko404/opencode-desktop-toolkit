@@ -1,6 +1,6 @@
 id = "agent-parity"
 name = "代理工具箱"
-version = "0.8.4"
+version = "0.8.5"
 contract = "1.22"
 entry = "init.ts"
 description = "Git 面板、唯讀審查、計畫模式與審閱、成果、專案記憶與完成提示、自動驗證、危險動作防護、對話中的圖與互動圖、網頁瀏覽"

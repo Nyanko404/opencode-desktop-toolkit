@@ -8,6 +8,7 @@ import {registerResult} from "./result"
 import {registerAway} from "./away"
 import {registerSafety} from "./safety"
 import {registerVisual} from "./visual"
+import {registerFormula} from "./formula"
 import {registerBrowse} from "./browse"
 import type {Browse} from "./browse"
 import {frame,follow,look} from "./skin"
@@ -36,6 +37,7 @@ export default plugin.defineWindow(raw=>{
  // 各功能分開啟動：其中一個出錯只少那一項，其餘照常。
  const part=(name:string,run:()=>void)=>{try{run()}catch(e){console.error("agent-parity "+name,e)}}
  part("對話中的圖",()=>registerVisual(raw,(s,d,html)=>browse.page(s,d,html)))
+ part("公式",()=>registerFormula(raw))
  const changed=ctx.CreateSignal()
  const redraw=()=>changed.Fire()
  const notifyMode=Store.Value<NotifyMode>("notify","background")
