@@ -12,6 +12,7 @@ SCAN = [
     ("email", re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")),
     ("疑似金鑰", re.compile(r"\bsk-[A-Za-z0-9_-]{16,}|\bgh[pousr]_[A-Za-z0-9]{20,}|\bgithub_pat_\w{20,}|\bAIza[A-Za-z0-9_-]{30,}|Bearer\s+[A-Za-z0-9._~+/=-]{20,}")),
 ]
+REPO = "https://github.com/Nyanko404/opencode-desktop-toolkit"
 HERE = Path(__file__).resolve().parent
 
 def skip(name):
@@ -63,6 +64,10 @@ def main():
     for m in missing: sources.remove(m)
     for g, n, s in sources:
         copy_tree(s, pkg / g / n, excluded)
+    # 說明檔的相對連結離開專案就會失效，改成連到 GitHub。
+    for p in pkg.glob("*/*/README.md"):
+        text = p.read_text(encoding="utf-8").replace("](../../docs/", f"]({REPO}/raw/main/docs/").replace("](../../", f"]({REPO}/blob/main/")
+        p.write_text(text, encoding="utf-8", newline="\n")
     ps = (HERE.parent / "install.ps1").read_text(encoding="utf-8-sig")
     (pkg / "install.ps1").write_bytes(ps.replace("\r\n", "\n").replace("\n", "\r\n").encode("utf-8-sig"))
     (pkg / "安裝.cmd").write_bytes(b'@echo off\r\npowershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0install.ps1"\r\npause\r\n')

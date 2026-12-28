@@ -2,6 +2,12 @@
 
 OpenCode 2.6.7 桌面版（Windows）的外掛，GUI 契約 1.22。只有一個面板「專案工具」，用 `/project-tools` 或面板清單開啟，不新增常駐按鈕。所有功能都要你按下才執行，不在背景掃描。
 
+> 圖片為示意圖：用外掛的介面程式配上假資料產生，實際字型、圖示和配色依你的 OpenCode 主題而定。
+
+| 專案工具 | 待辦掃描 |
+| --- | --- |
+| ![專案工具清單](../../docs/images/project-tools-home.png) | ![待辦掃描結果](../../docs/images/project-tools-todos.png) |
+
 ## 用法
 
 | 工具 | 做什麼 |

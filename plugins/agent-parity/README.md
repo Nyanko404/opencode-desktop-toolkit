@@ -2,6 +2,16 @@
 
 OpenCode V2 桌面版（Windows，2.6.7）的外掛，GUI 契約 1.22。CLI、TUI 與網頁版沒有這些介面（網頁版不會載入 TypeScript 外掛）。
 
+> 圖片為示意圖：用外掛的介面程式配上假資料產生，實際字型、圖示和配色依你的 OpenCode 主題而定。
+
+| 計畫審閱 | Git 面板 |
+| --- | --- |
+| ![計畫審閱](../../docs/images/agent-parity-plan.png) | ![Git 面板](../../docs/images/agent-parity-git.png) |
+
+| 對話中的互動圖 | 本回合成果 |
+| --- | --- |
+| ![互動圖](../../docs/images/agent-parity-figure.png) | ![成果面板](../../docs/images/agent-parity-result.png) |
+
 ## 功能
 
 | 功能 | 入口 | 說明 |
